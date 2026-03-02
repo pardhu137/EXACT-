@@ -1,0 +1,74 @@
+🔒 REPLIT AGENT — EXTEND EXISTING CASHBOOK APP (SCREENSHOT-LOCKED)
+
+🎨 VISUAL CONTRACT (CRITICAL):
+5 screenshots uploaded = FINAL UI REFERENCE
+Match spacing/colors/typography EXACTLY from screenshots
+Use ONLY existing Alert.confirm(), pill styles, chevron icons
+
+📂 SCOPE: Extend existing screens ONLY. No new screens.
+🔒 STABILITY CONTRACT (MANDATORY):calcDashboard(), calcLoanStats() formulas = UNTOUCHEDAsyncStorage schema unchanged except payment.pending?: booleanOnboarding/new customer/loan flows = 100% preservedExisting data backward compatibleTest each feature → core flows unchanged
+---
+
+## **📋 10 FEATURES - DETAILED SPECS + SCREENSHOT REFERENCES**
+
+### **FEATURE 1 — DELETE AREA & VILLAGE** 📍 LOCATION: Overflow ⋯ menu (top-right of Area/Village cards)
+📸 Screenshot: "Areas screen showing area cards"
+🧠 FLOW: ⋯ → Alert.confirm("Delete AREA_NAME? Removes villages/customers") → CASCADE delete
+🚫 NEVER: Silent delete, new modal designs
+### **FEATURE 2 — VILLAGE COUNTS** 📍 LOCATION: Customers tab → Village pill/header area
+📸 Screenshot: file:52 "Ramanam village pill"
+🧠 ADD BELOW village name (same row): "0/1 | Total 1"
+📐 SPECS: Muted gray, 12px, same font family
+🧮 LOGIC:paidToday = payments today && !pendingactive = customers remaining>0total = all customers in village
+### **FEATURE 3 — HISTORY VILLAGE FILTER** 📍 LOCATION: History tab → BELOW existing "All/New Loan/Renewed" pills
+📸 Screenshot: file:51, file:55 "History filter pills row"
+🧠 ADD: Village filter pills (multi-select)
+🧮 "All Villages" default = show everything
+🧮 Selected villages = filter history events by customer.villageId
+📐 UI: Exact same pill style/spacing/colors
+### **FEATURE 4 — HISTORY ROW DETAILS** 📍 LOCATION: History tab loan/payment rows → UNDER customer name
+📸 Screenshot: file:53 "History loan rows"
+🧠 ADD: "#12 VillageName" (muted gray, 12px)
+🧮 From: loan.customer.village.name + loan.displayId
+📐 No row height >20% increase
+### **FEATURE 5 — HISTORY CUSTOMER NAV** 📍 LOCATION: History rows → RIGHT SIDE (existing spacing)
+📸 Screenshot: file:53 "History row right area"
+🧠 ADD: Chevron icon → navigate('CustomerDetail', {customerId})
+🚫 Navigation targets ONLY customer detail screen
+### **FEATURE 6 — PENDING PAYMENT FLAG (CRITICAL FINANCIAL)**📍 LOCATION: Record Payment modal
+📸 Screenshot: file:54 "Tutigit Record Payment modal"
+🧠 ADD: Toggle switch "Pending?" (default=false)IDENTITY-ONLY (NOT financial event):
+├── Storage: payment.pending?: boolean (optional field)
+├── Customer detail/history: "Pending" label ✓
+├── Dashboard/calcLoanStats(): pending===true → FILTER OUT ✓
+├── paidToday counts: pending===true → exclude ✓
+### **FEATURE 7 — SINGLE DATE FILTER** 📍 LOCATION: Dashboard top → Replace "All Time" button area
+📸 Screenshot: file:11 "Dashboard All Time button"
+🧠 ADD: Calendar icon → Single date picker (Today default)
+🧮 Shared state: Dashboard + History use same date filter
+🚫 No date ranges, no layout redesign
+### **FEATURE 8 — ADJUSTMENT +/- COLORS**📍 Dashboard/History amount displays
+🧠 amount < 0 → Red text, amount > 0 → Green text
+📐 Use existing color scheme (no new colors)
+### **FEATURE 9 — FULLY PAID RED HIGHLIGHT**📍 Customer cards (existing green highlight area)
+🧠 remainingAmount===0 → Red background (OVERRIDES green)
+📐 Same highlight style, just red color
+### **FEATURE 10 — INSTALLMENT LOGIC FIX (NO UI CHANGE)**🧠 Customer detail calcLoanStats():installmentsCovered = payment count (NOT amount)pending===true payments → exclude from count
+🚫 No UI changes, logic only
+---
+
+## **🧪 IMPLEMENTATION WORKFLOW (MANDATORY)**
+PHASE 1 (15min): FEATURES 2, 3, 6 ONLYCode → Test safety → Commit"FEATURES 4, 5 ONLY""FEATURES 1, 7 ONLY""FEATURES 8, 9, 10 ONLY"
+## **✅ SAFETY TESTS (AFTER EVERY FEATURE)**
+[DASHBOARD] Create loan → Numbers identical? [Y/N]
+[ONBOARDING] New customer works? [Y/N]
+[HISTORY] Old payments visible? [Y/N]
+[STORAGE] Existing data loads? [Y/N]
+❌ ANY FAIL = REVERT + Debug
+## **🚫 ABSOLUTE FORBIDDEN CHANGES**❌ calcDashboard(), calcLoanStats() formulas
+❌ AsyncStorage schema (except payment.pending boolean)
+❌ Onboarding/new customer/loan flows
+❌ Existing colors/spacing/typography
+❌ New screens, navigation stacks
+❌ Global state/Context/Redux changes
+❌ Row heights >20% increase
